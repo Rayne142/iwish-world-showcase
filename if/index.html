@@ -31,7 +31,7 @@
         <h3>齐夏与陈俊南重新确认彼此的位置</h3>
         <p>谈话从一个任务问题开始，却逐渐变成关系确认。齐夏听出对方真正想问的并非下一份差事，而是自己还把他当作什么人。后续的玩笑和告别承诺，都在这个判断上继续发生。</p>
         <div class="scene-result"><strong>29 / 29</strong><span>对白说话人对应无错配</span><strong>59</strong><span>成稿段落</span><strong>仍需复核</strong><span>人物声音和语义重复</span></div>
-        <details><summary>查看模型叙事短句</summary><p class="short-quote">“齐夏听他问的是任务，不是去留。”</p><p>短句将人物关注点放在关系含义上。完整成稿仍有相近解释重复、衔接偏总结的问题。</p></details>
+        <details><summary>叙事实录摘要</summary><p>以下摘要来自一次真实的模型回放。原始成稿全文和生成版本可展开查看。该轮共 62 回合、59 段，29 条固定对白说话人对应无错配；自动结构审查通过，但人工仍发现相近心理解释重复、衔接偏总结，不能据此认定小说级叙事达标。</p></details>
       </article>
       <article class="scene-card scene-open">
         <div class="scene-top"><span class="scene-code">E02</span><span class="scene-chapter">第 42 章 · 救援</span><span class="status-pill status-watch">完整叙事未通过</span></div>
@@ -40,6 +40,63 @@
         <ul class="issue-list"><li>被拦的身体反应在相邻段落重复。</li><li>正文补出了事件记录没有的动作。</li><li>人物的行动冲动被提前写成已执行的决定。</li><li>一人的私人判断有时被写成了客观事实。</li></ul>
         <details><summary>这次失败说明了什么</summary><p>问题不只是句子风格。场景账本、角色视角、分块摘要和审核规则之间的边界仍会产生缝隙。修复之后要重新跑完整场景，并由人阅读成稿，不能把自动检查通过当成故事已经成立。</p></details>
       </article>
+    </section>
+    <section class="narrative-record-section">
+      <div class="section-heading"><div><p class="eyebrow">真实生成记录</p><h2>叙事实录：保留通过与失败</h2></div><p>记录展示模型实际生成的内容，不把失败版本润色成示例，也不把结构审查通过写成文学质量通过。</p></div>
+      <article class="narrative-record">
+        <div class="narrative-record-heading"><div><span class="scene-code">E13</span><span class="scene-chapter">Y1217 · v302 · 齐夏视角</span></div><span class="status-pill">结构审查通过，人工质量仍需复核</span></div>
+        <p>这是实际输出的最终物化正文。固定对白和动作由事件记录按顺序写入，人物判断由模型生成。点击展开阅读完整记录。</p>
+        <details>
+          <summary>展开 E13 完整叙事原文</summary>
+          <iframe class="narrative-frame" src="if/narratives/e13-y1217-v302.txt" title="E13 第1217章告别场景实际生成正文" loading="lazy"></iframe>
+          <p class="transcript-note">来源：E13 v302 回放的 story.md。正文未做文风润色。此版本有重复解释和摘要感，不代表最终叙事目标已达成。</p>
+        </details>
+      </article>
+      <article class="narrative-record narrative-record-failed">
+        <div class="narrative-record-heading"><div><span class="scene-code">E02</span><span class="scene-chapter">Y42 · v14 · 多人物救援场景</span></div><span class="status-pill status-watch">完整成稿未通过</span></div>
+        <p>以下是同一轮 narration-compose 的原始生成片段，按回放记录原样摘录。它们说明事件节点虽然按顺序执行，叙述仍会重复解释或越过当事人的视角边界。</p>
+        <div class="raw-output">
+          <p class="raw-output-label">turn 31 · glasses · events 16, 19</p>
+          <blockquote>光喊一声不够。乔家劲那句放弃老吕的话已经当众说出口，小眼镜心里发凉——队伍里有人打算不救。他救过我的命，你们可以不管，我不能不管。小眼镜打定主意，把这条命债摆到台面上，让他们没法装没听见。</blockquote>
+          <p class="raw-output-label">turn 31 · qixia · event 39</p>
+          <blockquote>齐夏盯着黑熊卡住的那条线，铁板够不到老吕，小眼镜喊得急，可没说出怎么过去。他先不拦，得让小眼镜自己把路线讲明白，而不是替他冲。</blockquote>
+          <p class="transcript-note">本轮事件链覆盖率 31/31，完整故事审查未通过。审核与人工复核发现被拦动作重复、额外身体动作无事件依据、私人推测被写成客观事实，以及行动冲动提前写成已经执行。</p>
+        </div>
+      </article>
+    </section>
+    <section class="sft-section">
+      <div class="section-heading"><div><p class="eyebrow">风格控制与叙事拆分</p><h2>风格样本如何进入测试</h2></div><p>这部分说明已完成的风格分析与样本规范。它不是一次已经训练并发布权重的模型微调。</p></div>
+      <div class="sft-status"><strong>当前状态：完成文风拆解与 SFT 样本设计，未完成实际 SFT 微调。</strong><span>风格拆解工作稿基于约 98.6 万字、150 章语料，产出的是可用于指令、标注和质量检查的风格规范。当前运行使用 DeepSeek 提示词、结构化事件输入、固定对白物化和叙事审查。没有已验证的训练集规模、训练任务回执或微调模型检查点，因此不宣称模型已经通过 SFT 训练。</span></div>
+      <div class="sft-grid">
+        <article><span>01 · 目标</span><h3>把“像不像”拆成可检查维度</h3><p>分析贴近人物的第三人称、口语对白、句段节奏、人物声线、行动承载情绪、关系推进、空间与物件功能、克制表达和场景状态变化。</p></article>
+        <article><span>02 · 约束</span><h3>内容知识与风格知识分离</h3><p>风格规则只控制视角、语体、节奏和表达方式。人物经历、世界设定与事件证据另行提供。训练样本应使用新人物、新情节，不复现参考文本的原句、专属人物或标志性情节。</p></article>
+        <article><span>03 · 指令</span><h3>输入具体场景条件</h3><p>每条写作指令包含焦点人物、关系阶段、当下任务、时间地点、可见信息、希望推进的变化、情绪强度、对白比例、篇幅和内容边界，而不是只要求“写得像某本书”。</p></article>
+        <article><span>04 · 标签</span><h3>标注写作能力</h3><p>使用限知视角、生活化对白、人物声线差异、对白潜台词、行动表达情绪、关系渐进、场景落地、物件复现、克制抒情和场景状态变化等标签。</p></article>
+        <article><span>05 · 评分</span><h3>按维度审读输出</h3><p>视角稳定、对白自然度、人物区分、情绪可信度、场景推进、语言节奏和具体性分别按 0–2 分记录，并标记视角跳变、人物同质、情绪重复和场景无变化等拒收原因。</p></article>
+        <article><span>06 · 对照</span><h3>保留负例与修订目标</h3><p>设计同一人物不同关系阶段、抽象说明与行动表达对照、物件首次与复现、冲突前中后连续场景，以及问题样本和针对性修订样本，检查改动是否真的解决具体问题。</p></article>
+      </div>
+      <div class="sft-split">
+        <h3>测试拆分</h3>
+        <p class="story-pipeline">实际叙事路径为：章节阶段人物证据与当前场景 → 各人物可见观察 → 结构化判断、情绪和行动 → 规则执行与权威事件账本 → 按焦点人物分块写作 → 固定对白按 speaker 和事件编号物化 → 逐段检查事实、顺序、重复与视角。事件账本记录发生了什么，正文记录人物如何理解，二者分别保存和验收。</p>
+        <ol>
+          <li><strong>目标测试：</strong>本场是否改变信息、关系、现实处境或人物理解中的至少一项。</li>
+          <li><strong>约束测试：</strong>人物是否只使用当前章回知道的内容；推测是否明确归属本人；冲动、计划和实际行动是否区分。</li>
+          <li><strong>想法与因果测试：</strong>人物动机假设是否引用具体经历；相同现场换成不同人物后，注意、判断、感受和行动是否出现有依据的差别。</li>
+          <li><strong>事件与故事测试：</strong>先检查事件顺序、执行者和规则结果，再检查叙事是否忠于事件、人物视角和可见空间；固定对白另验 speaker 和逐条覆盖。</li>
+          <li><strong>文风测试：</strong>最后单独评估句长、对白互动、留白、情绪表达、空间细节和人物声线。文风通过不能抵消事实或行为因果错误。</li>
+        </ol>
+      </div>
+    </section>
+    <section class="comparison-section">
+      <div class="section-heading"><div><p class="eyebrow">项目侧重点</p><h2>这套叙事验证与 IWish 的差异</h2></div></div>
+      <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>维度</th><th>IF 小说人物验证</th><th>IWish 居民模拟</th></tr></thead><tbody>
+        <tr><th>世界状态</th><td>小说规则、章节阶段和具体场景构成受限的验证环境。</td><td>居民生活、资源、人口和关系持续变化，世界结果由模拟运行生成。</td></tr>
+        <tr><th>人物输入</th><td>按章回裁切人物当时经历与知识，避免后文信息泄漏。</td><td>从个人记忆库召回亲历、目击、转述、反思和推断。</td></tr>
+        <tr><th>事件来源</th><td>原文场景用于监督和回放；新事件用于检验人物能否迁移反应。</td><td>世界内的实际行为和结果不断产生新事件，不以小说原文结局为目标。</td></tr>
+        <tr><th>叙事视角</th><td>围绕单一焦点人物组织限知叙述，固定对白绑定说话人和事件。</td><td>多位居民各自形成感受、记忆与故事记录，服务持续世界观察。</td></tr>
+        <tr><th>主要验收</th><td>人物辨识度、原文证据、事件次序、视角边界和新场景响应。</td><td>计划能否执行、反馈能否改变决策、记忆关系能否连续影响生活。</td></tr>
+      </tbody></table></div>
+      <p class="comparison-note">因此，IF 不能只靠 IWish 的长期记忆机制，也不能把章节原文当成居民的通用知识。它需要更严格的时间切片、固定事件绑定、人物限知视角和原文逐段监督；IWish 的核心则是让开放世界产生可持续的真实事件。</p>
     </section>
     <section class="cast-section">
       <div class="section-heading"><div><p class="eyebrow">人物不是标签</p><h2>差异来自各自走过的路</h2></div></div>
