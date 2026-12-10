@@ -1,0 +1,70 @@
+.lab-page [data-api-panel][hidden] { display: none; }
+.lab-page .lab-tabs { margin-top: 0; }
+.lab-page .key-panel { margin-top: 16px; }
+.sandbox { padding-bottom: 24px; }
+.sandbox .tool-heading { align-items: flex-start; }
+.sandbox .tool-heading .text-link { flex: none; }
+.sandbox [hidden] { display: none; }
+
+.sandbox-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+.sandbox label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.sandbox select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper-light);
+  color: var(--ink);
+}
+#sandbox-count, #sandbox-status { color: var(--muted); font-size: 12px; }
+.sandbox-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 0.52fr); gap: 20px; }
+#sandbox-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+  outline: 1px solid var(--line);
+  cursor: pointer;
+}
+.sandbox-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.sandbox-legend li { display: flex; align-items: center; gap: 5px; }
+.sandbox-legend span { width: 8px; height: 8px; }
+.map-resident { background: var(--ink); border-radius: 50%; }
+.map-berry { background: var(--rust); }
+.map-wood { background: #967044; }
+.map-stone { background: #687276; }
+.map-fiber { background: #63804b; }
+.map-farm { background: #a47d37; }
+.map-rest { background: var(--teal); }
+.map-wall { border: 1px solid #9b8060; border-radius: 50%; }
+.sandbox-resident { align-self: start; padding: 18px; border: 1px solid var(--line); background: #f1eee5; }
+.sandbox-resident > select { margin-top: 6px; }
+.sandbox-resident-status h3 { margin: 18px 0 4px; font: 500 24px var(--serif); }
+.sandbox-resident-status p { margin: 0; color: var(--muted); font-size: 12px; }
+.sandbox-resident dl { margin: 14px 0 19px; }
+.sandbox-resident dl div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.sandbox-resident dd { margin: 0; font-weight: 700; color: var(--teal); }
+.sandbox-resident .text-link { margin-top: 14px; }
+.sandbox-resident .button { display: flex; width: 100%; }
+
+@media (max-width: 680px) {
+  .sandbox-layout { grid-template-columns: minmax(0, 1fr); }
+  .sandbox .tool-heading { flex-wrap: wrap; }
+}

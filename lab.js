@@ -3,6 +3,7 @@ const model = "deepseek-chat";
 let sessionKey = "";
 let busy = false;
 const chatHistory = new Map();
+const sandboxProfiles = new Map();
 const $ = (selector, root = document) => root.querySelector(selector);
 
 const iwishProfiles = {
@@ -117,7 +118,8 @@ function eventMessages(character, event) {
 
 function characterMessages(kind, character, userText, history = []) {
   const isIWish = kind === "iwish-chat";
-  const profile = (isIWish ? iwishProfiles : ifProfiles)[character] || "用户提供了人物名字，但没有提供完整档案。请谨慎回应，不要杜撰具体往事。";
+  const profile = (isIWish ? sandboxProfiles.get(character)?.profile ?? iwishProfiles[character] : ifProfiles[character])
+    || "用户提供了人物名字，但没有提供完整档案。请谨慎回应，不要杜撰具体往事。";
   const rules = isIWish
     ? "你是一个生活在城墙内的 I Wish 居民。你只能依据自己的经历、当前用户输入和下面列出的近期记忆回应。不要把玩家的说话记成居民世界事件，也不要让这段对话改变世界状态。"
     : "你是 IF 小说中的人物。只依据下面这个章回阶段可知的事实回应，不得提前知道之后的剧情。用户和人物的对话属于一次性测试，不是小说原文。";
@@ -141,7 +143,7 @@ function restoreTranscript(kind) {
   const transcript = $(`[data-transcript="${kind}"]`);
   if (!transcript) return;
   transcript.replaceChildren();
-  const history = chatHistory.get(`${kind}:${currentCharacter(kind)}`) || [];
+  const history = chatHistory.get(chatKey(kind, currentCharacter(kind))) || [];
   if (!history.length) {
     const empty = document.createElement("p");
     empty.className = "transcript-empty";
@@ -152,19 +154,52 @@ function restoreTranscript(kind) {
   history.forEach((message) => addChatLine(kind, message.role === "user" ? "user" : "assistant", message.content));
 }
 
+function chatKey(kind, character) {
+  const date = kind === "iwish-chat" ? sandboxProfiles.get(character)?.date : null;
+  return JSON.stringify([kind, character, date ?? null]);
+}
+
 function activateTab(target) {
   const link = $(`[data-lab-tab="${target}"]`);
   if (!link) return;
-  document.querySelectorAll("[data-lab-tab]").forEach((tab) => tab.classList.toggle("active", tab === link));
+  document.querySelectorAll("[data-lab-tab]").forEach((tab) => {
+    tab.classList.toggle("active", tab === link);
+    if (tab === link) tab.setAttribute("aria-current", "true");
+    else tab.removeAttribute("aria-current");
+  });
   document.querySelectorAll("[data-tool]").forEach((section) => { section.hidden = section.dataset.tool !== target; });
+  document.querySelectorAll("[data-api-panel]").forEach((section) => { section.hidden = target === "iwish-sandbox"; });
+}
+
+function openLabTab(target) {
+  activateTab(target);
+  history.replaceState(null, "", `#${target}`);
 }
 
 document.querySelectorAll("[data-lab-tab]").forEach((link) => link.addEventListener("click", (event) => {
   event.preventDefault();
-  activateTab(link.dataset.labTab);
-  history.replaceState(null, "", `#${link.dataset.labTab}`);
+  openLabTab(link.dataset.labTab);
 }));
 if (location.hash) activateTab(location.hash.slice(1));
+
+$("[data-sandbox-wish]")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  openLabTab("iwish-wish");
+  $("#wishInput").focus();
+});
+
+document.addEventListener("iwish:sandbox-chat", (event) => {
+  const { name, date, stage, latest } = event.detail;
+  const context = `沙盘时点为 ${date}。当时你在家园，处于${stage}阶段。所给资料有限，只用这些资料回应，缺失的经历可直接表示记不清。`;
+  const profile = [context, latest ? iwishProfiles[name] : null].filter(Boolean).join(" ");
+  sandboxProfiles.set(name, { date, profile });
+  const menu = $("#iwishResident");
+  if (![...menu.options].some((option) => option.value === name)) menu.add(new Option(name, name), menu.options.length - 1);
+  menu.value = name;
+  menu.dispatchEvent(new Event("change"));
+  openLabTab("iwish-chat");
+  $("#iwishMessage").focus();
+});
 
 $("#keyForm")?.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -214,7 +249,7 @@ document.querySelectorAll("[data-form]").forEach((form) => form.addEventListener
       const character = currentCharacter(name);
       const input = isIWish ? $("#iwishMessage") : $("#ifMessage");
       const userText = input.value.trim();
-      const historyKey = `${name}:${character}`;
+      const historyKey = chatKey(name, character);
       const history = chatHistory.get(historyKey) || [];
       addChatLine(name, "user", userText);
       input.value = "";

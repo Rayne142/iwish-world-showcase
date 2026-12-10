@@ -2,29 +2,63 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="使用 DeepSeek 官方 API 做一次性 I Wish 或 IF 效果模拟。">
-  <title>一次性效果实验 · DeepSeek</title>
-  <base href="../"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script><script defer src="lab.js"></script>
+  <meta name="description" content="浏览 I Wish 家园沙盘，体验 SC 愿望、居民对话与 IF 场景推演。">
+  <title>功能实验 · I Wish 家园沙盘</title>
+  <base href="../"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lab/sandbox.css?v=1">
+  <script defer src="site.js"></script><script defer src="lab.js?v=sandbox1"></script><script type="module" src="lab/sandbox.js?v=1"></script>
 </head>
 <body data-page="lab">
   <div id="site-header"></div>
   <main class="lab-page wrap">
     <header class="lab-hero">
-      <p class="eyebrow">不进入正式世界</p><h1>一次性效果实验</h1>
-      <p class="hero-lede">在这里试一个 SC 愿望、一个 IF 事件，或与人物聊几轮。每项请求都直接发往 DeepSeek 官方 API。测试结果只在当前页面内存中展示，不写入居民记忆、游戏事件或站点存档。</p>
+      <h1>功能实验</h1>
+      <p class="hero-lede">在家园沙盘查看居民的生活状态，或体验 SC 愿望、人物对话和 IF 新场景。模型实验使用访客临时提供的 DeepSeek API Key。</p>
     </header>
-    <section class="key-panel" aria-labelledby="key-title">
-      <div class="key-copy"><span class="step-tag">开始前</span><h2 id="key-title">输入临时 API Key</h2><p>密钥只保存在当前页面内存。点击清除、关闭页面或刷新后即丢弃。请求会由 DeepSeek 处理并按账户规则计费。</p></div>
-      <form id="keyForm" class="key-form"><label for="apiKey">DeepSeek API Key</label><div class="key-row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" maxlength="256" required><button class="button button-dark" type="submit">临时启用</button></div><div class="key-state"><span id="keyStatus" role="status">尚未输入密钥</span><button id="clearKey" class="quiet-button" type="button">清除密钥与测试对话</button></div></form>
-    </section>
-    <section class="lab-scope"><span>一次点击 = 一次模型请求</span><span>模型 deepseek-chat</span><span>单次输出上限 900 tokens</span><span>无本地历史记录</span></section>
     <nav class="lab-tabs" aria-label="测试类型">
-      <a href="lab/index.html#iwish-wish" data-lab-tab="iwish-wish" class="active">I Wish · SC 愿望</a>
+      <a href="lab/index.html#iwish-sandbox" data-lab-tab="iwish-sandbox" class="active" aria-current="true">I Wish · 家园沙盘</a>
+      <a href="lab/index.html#iwish-wish" data-lab-tab="iwish-wish">I Wish · SC 愿望</a>
       <a href="lab/index.html#iwish-chat" data-lab-tab="iwish-chat">I Wish · 居民对话</a>
       <a href="lab/index.html#if-event" data-lab-tab="if-event">IF · 小说事件线</a>
       <a href="lab/index.html#if-chat" data-lab-tab="if-chat">IF · 人物对话</a>
     </nav>
-    <section class="lab-tool" id="iwish-wish" data-tool="iwish-wish">
+    <section class="lab-tool sandbox" id="iwish-sandbox" data-tool="iwish-sandbox" aria-labelledby="sandbox-title">
+      <div class="tool-heading">
+        <div><h2 id="sandbox-title">家园沙盘</h2><p>浏览正式存档中的三个历史时点，点选地图或名单中的居民查看状态。沙盘快照无需 API Key。</p></div>
+        <a class="text-link" data-local-play href="/game.html" hidden>打开本地原型 ↗</a>
+      </div>
+      <p id="sandbox-status" role="status">正在加载世界快照…</p>
+      <div id="sandbox-content" hidden>
+        <div class="sandbox-toolbar">
+          <label for="sandbox-time">世界时点 <select id="sandbox-time"></select></label>
+          <p id="sandbox-count" aria-live="polite"></p>
+        </div>
+        <div class="sandbox-layout">
+          <div>
+            <canvas id="sandbox-map" width="680" height="680" aria-label="家园俯视地图，可从右侧居民名单操作"></canvas>
+            <ul class="sandbox-legend" aria-label="地图图例">
+              <li><span class="map-resident"></span>居民</li><li><span class="map-berry"></span>野果</li>
+              <li><span class="map-wood"></span>木料</li><li><span class="map-stone"></span>石料</li>
+              <li><span class="map-fiber"></span>纤维</li><li><span class="map-farm"></span>农田</li>
+              <li><span class="map-rest"></span>休息点</li><li><span class="map-wall"></span>城墙</li>
+            </ul>
+          </div>
+          <aside class="sandbox-resident">
+            <label for="sandbox-resident">在家居民</label><select id="sandbox-resident"></select>
+            <div class="sandbox-resident-status" aria-live="polite">
+              <h3 id="sandbox-name"></h3><p id="sandbox-stage"></p><dl id="sandbox-needs"></dl>
+            </div>
+            <button id="sandbox-chat" class="button button-dark" type="button">与这位居民对话 ↗</button>
+            <a class="text-link" href="lab/index.html#iwish-wish" data-sandbox-wish>试一次 SC 愿望 ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="key-panel" aria-labelledby="key-title" data-api-panel hidden>
+      <div class="key-copy"><span class="step-tag">开始前</span><h2 id="key-title">输入临时 API Key</h2><p>密钥只保存在当前页面内存。点击清除、关闭页面或刷新后即丢弃。请求会由 DeepSeek 处理并按账户规则计费。</p></div>
+      <form id="keyForm" class="key-form"><label for="apiKey">DeepSeek API Key</label><div class="key-row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" maxlength="256" required><button class="button button-dark" type="submit">临时启用</button></div><div class="key-state"><span id="keyStatus" role="status">尚未输入密钥</span><button id="clearKey" class="quiet-button" type="button">清除密钥与测试对话</button></div></form>
+    </section>
+    <section class="lab-scope" data-api-panel hidden><span>一次点击 = 一次模型请求</span><span>模型 deepseek-chat</span><span>单次输出上限 900 tokens</span><span>无本地历史记录</span></section>
+    <section class="lab-tool" id="iwish-wish" data-tool="iwish-wish" hidden>
       <div class="tool-heading"><div><p class="eyebrow">愿望 → 因果路径</p><h2>让 SC 规划一个事件</h2><p>提供一个愿望，让模型列出必要前置、居民行动、失败反馈和最终核验。只生成方案，不受理愿望、不扣除 SC，也不改变正式世界。</p></div><span class="tool-mark">IW</span></div>
       <form class="single-form" data-form="iwish-wish"><label for="wishInput">你希望发生什么</label><textarea id="wishInput" rows="3" maxlength="500" placeholder="例如：让居民开始互相核对关于 TNW 的经历，逐步整理出一份共同记录。" required></textarea><div class="form-bottom"><small>当前背景为 Y34 春季第 6 天的展示快照。不得越过城墙、抹除自然寿命或直接捏造已完成结果。</small><button class="button button-dark" type="submit">规划一次 <span>↗</span></button></div></form>
       <div class="output-box" data-output="iwish-wish" hidden><div class="output-heading"><span>本次模型结果</span><button class="quiet-button" data-clear-output="iwish-wish" type="button">清除</button></div><pre></pre></div>
@@ -44,7 +78,7 @@
       <form class="chat-form" data-form="if-chat"><label for="ifTalkCharacter">人物</label><select id="ifTalkCharacter"><option value="齐夏">齐夏</option><option value="陈俊南">陈俊南</option><option value="乔家劲">乔家劲</option><option value="小眼镜">小眼镜</option><option value="自由人物">自填人物名</option></select><input id="ifCustomCharacter" maxlength="32" placeholder="输入小说人物名字" hidden><div class="chat-transcript" data-transcript="if-chat"><p class="transcript-empty">人物会依据自己当时知道的事回答。</p></div><div class="chat-entry"><textarea id="ifMessage" rows="2" maxlength="600" placeholder="输入你想说的话" required></textarea><button class="button button-dark" type="submit">发送 <span>↗</span></button></div></form>
       <div class="output-box" data-output="if-chat" hidden><div class="output-heading"><span>人物回应</span></div><pre></pre></div>
     </section>
-    <aside class="privacy-note"><strong>记录边界</strong><p>此页面不写浏览器存储、I Wish 事件账本、居民记忆或 IF 回放档案。请求正文会直接发送到 DeepSeek 官方 API，供应商侧的处理和保留依其服务条款及账户设置。</p></aside>
+    <aside class="privacy-note" data-api-panel hidden><strong>记录边界</strong><p>此页面不写浏览器存储、I Wish 事件账本、居民记忆或 IF 回放档案。请求正文会直接发送到 DeepSeek 官方 API，供应商侧的处理和保留依其服务条款及账户设置。</p></aside>
   </main>
   <div id="site-footer"></div>
 </body>
