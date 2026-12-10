@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IF 小说人物叙事实验：从章回经历和当前场景出发，检查人物如何选择与互动。">
+  <title>IF · 人物为什么这样做</title>
+  <base href="../"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head>
+<body data-page="if">
+  <div id="site-header"></div>
+  <main class="project-page wrap">
+    <header class="project-hero project-hero-if">
+      <p class="eyebrow">第三阶段 · 小说人物互动叙事</p><h1>IF</h1>
+      <p class="hero-lede">让小说人物进入一场具体事件。先核对他当时知道什么、看见什么，再观察他如何判断、行动、影响别人。事件记录和故事叙述分开，叙述只使用这个人物能知道的事。</p>
+      <div class="hero-actions"><a class="button button-dark" href="lab/index.html#if-event">试一个新事件 <span>↗</span></a><a class="text-link" href="lab/index.html#if-chat">和小说人物对话 <span>↗</span></a></div>
+    </header>
+    <section class="causal-section">
+      <div class="section-heading"><div><p class="eyebrow">人物反应链</p><h2>一段故事，先要有因果</h2></div></div>
+      <div class="causal-flow">
+        <article><span>经历</span><p>他过去遇到过什么，和谁有关系</p></article><b>→</b>
+        <article><span>现场</span><p>此刻能看到谁、物品在哪里、发生了什么</p></article><b>→</b>
+        <article><span>理解</span><p>他注意到什么，怎样解释眼前的事</p></article><b>→</b>
+        <article><span>反应</span><p>感受、念头、决定和真实行动</p></article><b>→</b>
+        <article><span>后果</span><p>别人看到什么，之后各自记住什么</p></article>
+      </div>
+    </section>
+    <section class="scene-section">
+      <div class="section-heading"><div><p class="eyebrow">原文场景回放</p><h2>同一个场景，先看规则，再看人</h2></div><p>原文用来监督角色行为，不是拿结局替 Agent 作答。固定事件回放、角色自主选择和新场景推演分别检验不同能力。</p></div>
+      <article class="scene-card scene-good">
+        <div class="scene-top"><span class="scene-code">E13</span><span class="scene-chapter">第 1217 章 · 告别</span><span class="status-pill">局部结构通过</span></div>
+        <h3>齐夏与陈俊南重新确认彼此的位置</h3>
+        <p>谈话从一个任务问题开始，却逐渐变成关系确认。齐夏听出对方真正想问的并非下一份差事，而是自己还把他当作什么人。后续的玩笑和告别承诺，都在这个判断上继续发生。</p>
+        <div class="scene-result"><strong>29 / 29</strong><span>对白说话人对应无错配</span><strong>59</strong><span>成稿段落</span><strong>仍需复核</strong><span>人物声音和语义重复</span></div>
+        <details><summary>查看模型叙事短句</summary><p class="short-quote">“齐夏听他问的是任务，不是去留。”</p><p>短句将人物关注点放在关系含义上。完整成稿仍有相近解释重复、衔接偏总结的问题。</p></details>
+      </article>
+      <article class="scene-card scene-open">
+        <div class="scene-top"><span class="scene-code">E02</span><span class="scene-chapter">第 42 章 · 救援</span><span class="status-pill status-watch">完整叙事未通过</span></div>
+        <h3>旧恩让求生与救人发生冲突</h3>
+        <p>小眼镜曾被老吕救过。危险中他先求助，遭拒后准备自己行动；齐夏拦住他，接着才有新的交涉和救援办法。每一步都要区分心里想做、说出口和真的做成。</p>
+        <ul class="issue-list"><li>被拦的身体反应在相邻段落重复。</li><li>正文补出了事件记录没有的动作。</li><li>人物的行动冲动被提前写成已执行的决定。</li><li>一人的私人判断有时被写成了客观事实。</li></ul>
+        <details><summary>这次失败说明了什么</summary><p>问题不只是句子风格。场景账本、角色视角、分块摘要和审核规则之间的边界仍会产生缝隙。修复之后要重新跑完整场景，并由人阅读成稿，不能把自动检查通过当成故事已经成立。</p></details>
+      </article>
+    </section>
+    <section class="cast-section">
+      <div class="section-heading"><div><p class="eyebrow">人物不是标签</p><h2>差异来自各自走过的路</h2></div></div>
+      <div class="cast-grid">
+        <article><span>观察与核验</span><h3>齐夏</h3><p>先看规则、措辞和现场关系，再判断对方说法。信息不足时会追问，也可能有自己的误解。</p></article>
+        <article><span>旧关系与保护</span><h3>陈俊南</h3><p>多年经历会改变他看待重逢的方式。玩笑、愤怒和对旧同伴的牵挂可以同时存在。</p></article>
+        <article><span>承诺与风险</span><h3>乔家劲</h3><p>会直接质疑不公平的安排，也会主动保护同伴。他不是每次都必须牺牲自己。</p></article>
+        <article><span>旧恩与行动</span><h3>小眼镜</h3><p>记得老吕曾经救过他。面对眼前危险时，这段亲历会进入他的取舍，而不是让他只说一句“我欠他”。</p></article>
+      </div>
+    </section>
+    <section class="story-callout story-callout-light"><div><p class="eyebrow">人物与新事件</p><h2>给角色一件原文里没发生过的事</h2><p>一次性测试会让人物依据有限经历回应新事件，不会写回小说历史或居民世界。</p></div><a class="button button-outline" href="lab/index.html#if-event">设计一个 IF 场景 <span>↗</span></a></section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

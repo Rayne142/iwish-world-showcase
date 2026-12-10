@@ -1,2 +1,5 @@
-# iwish-world-showcase
-TNW, I Wish and IF project story showcase with a transient DeepSeek playground
+# TNW · I Wish · IF
+
+项目演进、居民故事、小说人物回放与一次性效果实验。
+
+站点内容截至 2026 年 12 月 10 日。

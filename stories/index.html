@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I Wish 居民叙事、内心反思和世界事件记录。">
+  <title>居民留下的记录 · I Wish</title>
+  <base href="../"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script><script defer src="stories.js"></script>
+</head>
+<body data-page="stories">
+  <div id="site-header"></div>
+  <main class="records-page wrap">
+    <header class="records-hero"><p class="eyebrow">I Wish · 居民视角</p><h1>同一件事，<br>会留下不同记忆。</h1><p class="hero-lede">浏览居民对事件的感受、反思和判断。世界记录说明发生了什么，居民叙述则保留他当时看见、听说或相信的部分。</p><div id="recordStats" class="record-stats"></div></header>
+    <section class="record-controls">
+      <label>居民<select id="recordResident"><option value="">所有居民</option></select></label>
+      <label>搜索<input id="recordSearch" type="search" placeholder="搜索人物、事件或叙述"></label>
+      <div class="record-tabs" role="tablist" aria-label="记录类型"><button class="active" data-record-kind="stories">故事与感受</button><button data-record-kind="reflections">内心反思</button><button data-record-kind="thoughts">念头</button><button data-record-kind="events">世界事件</button></div>
+      <p id="recordFreshness" class="record-freshness"></p>
+    </section>
+    <section id="recordList" class="record-list" aria-live="polite"></section>
+    <button id="recordMore" class="more-button" hidden>继续浏览</button>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

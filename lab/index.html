@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="使用 DeepSeek 官方 API 做一次性 I Wish 或 IF 效果模拟。">
+  <title>一次性效果实验 · DeepSeek</title>
+  <base href="../"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script><script defer src="lab.js"></script>
+</head>
+<body data-page="lab">
+  <div id="site-header"></div>
+  <main class="lab-page wrap">
+    <header class="lab-hero">
+      <p class="eyebrow">不进入正式世界</p><h1>一次性效果实验</h1>
+      <p class="hero-lede">在这里试一个 SC 愿望、一个 IF 事件，或与人物聊几轮。每项请求都直接发往 DeepSeek 官方 API。测试结果只在当前页面内存中展示，不写入居民记忆、游戏事件或站点存档。</p>
+    </header>
+    <section class="key-panel" aria-labelledby="key-title">
+      <div class="key-copy"><span class="step-tag">开始前</span><h2 id="key-title">输入临时 API Key</h2><p>密钥只保存在当前页面内存。点击清除、关闭页面或刷新后即丢弃。请求会由 DeepSeek 处理并按账户规则计费。</p></div>
+      <form id="keyForm" class="key-form"><label for="apiKey">DeepSeek API Key</label><div class="key-row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" maxlength="256" required><button class="button button-dark" type="submit">临时启用</button></div><div class="key-state"><span id="keyStatus" role="status">尚未输入密钥</span><button id="clearKey" class="quiet-button" type="button">清除密钥与测试对话</button></div></form>
+    </section>
+    <section class="lab-scope"><span>一次点击 = 一次模型请求</span><span>模型 deepseek-chat</span><span>单次输出上限 900 tokens</span><span>无本地历史记录</span></section>
+    <nav class="lab-tabs" aria-label="测试类型">
+      <a href="lab/index.html#iwish-wish" data-lab-tab="iwish-wish" class="active">I Wish · SC 愿望</a>
+      <a href="lab/index.html#iwish-chat" data-lab-tab="iwish-chat">I Wish · 居民对话</a>
+      <a href="lab/index.html#if-event" data-lab-tab="if-event">IF · 小说事件线</a>
+      <a href="lab/index.html#if-chat" data-lab-tab="if-chat">IF · 人物对话</a>
+    </nav>
+    <section class="lab-tool" id="iwish-wish" data-tool="iwish-wish">
+      <div class="tool-heading"><div><p class="eyebrow">愿望 → 因果路径</p><h2>让 SC 规划一个事件</h2><p>提供一个愿望，让模型列出必要前置、居民行动、失败反馈和最终核验。只生成方案，不受理愿望、不扣除 SC，也不改变正式世界。</p></div><span class="tool-mark">IW</span></div>
+      <form class="single-form" data-form="iwish-wish"><label for="wishInput">你希望发生什么</label><textarea id="wishInput" rows="3" maxlength="500" placeholder="例如：让居民开始互相核对关于 TNW 的经历，逐步整理出一份共同记录。" required></textarea><div class="form-bottom"><small>当前背景为 Y34 春季第 6 天的展示快照。不得越过城墙、抹除自然寿命或直接捏造已完成结果。</small><button class="button button-dark" type="submit">规划一次 <span>↗</span></button></div></form>
+      <div class="output-box" data-output="iwish-wish" hidden><div class="output-heading"><span>本次模型结果</span><button class="quiet-button" data-clear-output="iwish-wish" type="button">清除</button></div><pre></pre></div>
+    </section>
+    <section class="lab-tool" id="iwish-chat" data-tool="iwish-chat" hidden>
+      <div class="tool-heading"><div><p class="eyebrow">I Wish 居民</p><h2>和居民聊几轮</h2><p>对话带入该人物有限的近期经历。它属于当前测试会话，不会成为游戏世界事件。</p></div><span class="tool-mark">IW</span></div>
+      <form class="chat-form" data-form="iwish-chat"><label for="iwishResident">居民</label><select id="iwishResident"><option value="云念林">云念林 · 正参与整理经历</option><option value="莫念川">莫念川 · 答应写下自己的经历</option><option value="雪知微">雪知微 · 优先照顾孩子与备粮</option><option value="莫穗初">莫穗初 · 在意共同生活的安排</option><option value="自由人物">自填人物名</option></select><input id="iwishCustomResident" maxlength="32" placeholder="输入居民名字" hidden><div class="chat-transcript" data-transcript="iwish-chat"><p class="transcript-empty">你可以从人物当下的经历开始问。</p></div><div class="chat-entry"><textarea id="iwishMessage" rows="2" maxlength="600" placeholder="输入你想说的话" required></textarea><button class="button button-dark" type="submit">发送 <span>↗</span></button></div></form>
+      <div class="output-box" data-output="iwish-chat" hidden><div class="output-heading"><span>居民回应</span></div><pre></pre></div>
+    </section>
+    <section class="lab-tool" id="if-event" data-tool="if-event" hidden>
+      <div class="tool-heading"><div><p class="eyebrow">IF · 新场景推演</p><h2>给小说人物一件新事件</h2><p>人物只依据所选章回阶段内的经历和现场信息回应。生成内容是测试分支，不会被写入原文或项目历史。</p></div><span class="tool-mark">IF</span></div>
+      <form class="single-form" data-form="if-event"><label for="ifCharacter">人物阶段</label><select id="ifCharacter"><option value="齐夏">齐夏 · 参考第 231–232 章阶段</option><option value="陈俊南">陈俊南 · 参考第 231–232 章阶段</option><option value="乔家劲">乔家劲 · 参考相关原文行为切片</option><option value="小眼镜">小眼镜 · 参考第 42 章救援情境</option></select><label for="ifEventInput">新发生的事件</label><textarea id="ifEventInput" rows="4" maxlength="700" placeholder="例如：一名同伴带来一份互相矛盾的证词，出口即将关闭。现场有两条路线，只有一条能让队伍及时离开。" required></textarea><div class="form-bottom"><small>请提供当前可观察信息。系统会分别展示注意点、判断、情绪、行动和后果。</small><button class="button button-dark" type="submit">推演一次 <span>↗</span></button></div></form>
+      <div class="output-box" data-output="if-event" hidden><div class="output-heading"><span>本次测试分支</span><button class="quiet-button" data-clear-output="if-event" type="button">清除</button></div><pre></pre></div>
+    </section>
+    <section class="lab-tool" id="if-chat" data-tool="if-chat" hidden>
+      <div class="tool-heading"><div><p class="eyebrow">IF · 人物对话</p><h2>与小说人物交谈</h2><p>同一段对话只在当前页面内保留最近几轮，供人物保持短程上下文。刷新页面即清空。</p></div><span class="tool-mark">IF</span></div>
+      <form class="chat-form" data-form="if-chat"><label for="ifTalkCharacter">人物</label><select id="ifTalkCharacter"><option value="齐夏">齐夏</option><option value="陈俊南">陈俊南</option><option value="乔家劲">乔家劲</option><option value="小眼镜">小眼镜</option><option value="自由人物">自填人物名</option></select><input id="ifCustomCharacter" maxlength="32" placeholder="输入小说人物名字" hidden><div class="chat-transcript" data-transcript="if-chat"><p class="transcript-empty">人物会依据自己当时知道的事回答。</p></div><div class="chat-entry"><textarea id="ifMessage" rows="2" maxlength="600" placeholder="输入你想说的话" required></textarea><button class="button button-dark" type="submit">发送 <span>↗</span></button></div></form>
+      <div class="output-box" data-output="if-chat" hidden><div class="output-heading"><span>人物回应</span></div><pre></pre></div>
+    </section>
+    <aside class="privacy-note"><strong>记录边界</strong><p>此页面不写浏览器存储、I Wish 事件账本、居民记忆或 IF 回放档案。请求正文会直接发送到 DeepSeek 官方 API，供应商侧的处理和保留依其服务条款及账户设置。</p></aside>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
