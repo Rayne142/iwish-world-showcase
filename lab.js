@@ -2,7 +2,7 @@ const endpoint = "https://api.deepseek.com/chat/completions";
 const model = "deepseek-chat";
 let sessionKey = "";
 let busy = false;
-const chatHistory = { "iwish-chat": [], "if-chat": [] };
+const chatHistory = new Map();
 const $ = (selector, root = document) => root.querySelector(selector);
 
 const iwishProfiles = {
@@ -115,18 +115,41 @@ function eventMessages(character, event) {
   ];
 }
 
-function characterMessages(kind, character, userText) {
+function characterMessages(kind, character, userText, history = []) {
   const isIWish = kind === "iwish-chat";
   const profile = (isIWish ? iwishProfiles : ifProfiles)[character] || "用户提供了人物名字，但没有提供完整档案。请谨慎回应，不要杜撰具体往事。";
   const rules = isIWish
     ? "你是一个生活在城墙内的 I Wish 居民。你只能依据自己的经历、当前用户输入和下面列出的近期记忆回应。不要把玩家的说话记成居民世界事件，也不要让这段对话改变世界状态。"
     : "你是 IF 小说中的人物。只依据下面这个章回阶段可知的事实回应，不得提前知道之后的剧情。用户和人物的对话属于一次性测试，不是小说原文。";
-  const history = chatHistory[kind].slice(-8);
   return [
     { role: "system", content: `${rules}\n\n人物：${character}\n人物依据：${profile}\n\n用中文，以人物身份自然回应。保持人物判断和知识边界，不要解释后台规则。简洁交流，每次 1 至 3 段。` },
     ...history,
     { role: "user", content: userText },
   ];
+}
+
+function currentCharacter(kind) {
+  if (kind === "iwish-chat") {
+    const value = $("#iwishResident").value;
+    return value === "自由人物" ? ($("#iwishCustomResident").value.trim() || "未命名居民") : value;
+  }
+  const value = $("#ifTalkCharacter").value;
+  return value === "自由人物" ? ($("#ifCustomCharacter").value.trim() || "未命名人物") : value;
+}
+
+function restoreTranscript(kind) {
+  const transcript = $(`[data-transcript="${kind}"]`);
+  if (!transcript) return;
+  transcript.replaceChildren();
+  const history = chatHistory.get(`${kind}:${currentCharacter(kind)}`) || [];
+  if (!history.length) {
+    const empty = document.createElement("p");
+    empty.className = "transcript-empty";
+    empty.textContent = "你可以从人物当下的经历开始问。";
+    transcript.append(empty);
+    return;
+  }
+  history.forEach((message) => addChatLine(kind, message.role === "user" ? "user" : "assistant", message.content));
 }
 
 function activateTab(target) {
@@ -153,8 +176,7 @@ $("#keyForm")?.addEventListener("submit", (event) => {
 
 $("#clearKey")?.addEventListener("click", () => {
   sessionKey = "";
-  chatHistory["iwish-chat"] = [];
-  chatHistory["if-chat"] = [];
+  chatHistory.clear();
   document.querySelectorAll("[data-transcript]").forEach((transcript) => {
     transcript.innerHTML = '<p class="transcript-empty">会话已清除。你可以重新开始。</p>';
   });
@@ -165,10 +187,14 @@ $("#clearKey")?.addEventListener("click", () => {
 
 $("#iwishResident")?.addEventListener("change", (event) => {
   $("#iwishCustomResident").hidden = event.target.value !== "自由人物";
+  restoreTranscript("iwish-chat");
 });
 $("#ifTalkCharacter")?.addEventListener("change", (event) => {
   $("#ifCustomCharacter").hidden = event.target.value !== "自由人物";
+  restoreTranscript("if-chat");
 });
+$("#iwishCustomResident")?.addEventListener("input", () => restoreTranscript("iwish-chat"));
+$("#ifCustomCharacter")?.addEventListener("input", () => restoreTranscript("if-chat"));
 
 document.querySelectorAll("[data-form]").forEach((form) => form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -185,16 +211,15 @@ document.querySelectorAll("[data-form]").forEach((form) => form.addEventListener
       $("#ifEventInput").value = "";
     } else {
       const isIWish = name === "iwish-chat";
-      const selector = isIWish ? "#iwishResident" : "#ifTalkCharacter";
-      let character = $(selector).value;
-      if (isIWish && character === "自由人物") character = $("#iwishCustomResident").value.trim() || "未命名居民";
-      if (!isIWish && character === "自由人物") character = $("#ifCustomCharacter").value.trim() || "未命名人物";
+      const character = currentCharacter(name);
       const input = isIWish ? $("#iwishMessage") : $("#ifMessage");
       const userText = input.value.trim();
+      const historyKey = `${name}:${character}`;
+      const history = chatHistory.get(historyKey) || [];
       addChatLine(name, "user", userText);
       input.value = "";
-      answer = await complete(characterMessages(name, character, userText), 700);
-      chatHistory[name].push({ role: "user", content: userText }, { role: "assistant", content: answer });
+      answer = await complete(characterMessages(name, character, userText, history.slice(-8)), 700);
+      chatHistory.set(historyKey, [...history, { role: "user", content: userText }, { role: "assistant", content: answer }].slice(-10));
       addChatLine(name, "assistant", answer);
     }
     if (name === "iwish-wish" || name === "if-event") showOutput(name, answer);
@@ -214,6 +239,5 @@ document.querySelectorAll("[data-clear-output]").forEach((button) => button.addE
 
 window.addEventListener("pagehide", () => {
   sessionKey = "";
-  chatHistory["iwish-chat"] = [];
-  chatHistory["if-chat"] = [];
+  chatHistory.clear();
 });
